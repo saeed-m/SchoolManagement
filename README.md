@@ -12,33 +12,11 @@ RESTful API with proper HTTP semantics
 Sqlite As database
 
 
-SchoolManagement (Solution)
-├── SchoolManagement.Domain                  # Core domain logic (entities, repositories interfaces)
-│   ├── Entities
-│   │   ├── Student.cs
-│   │   ├── Course.cs
-│   │   └── Enrollment.cs
-│   └── Repositories
-│       ├── IStudentRepository.cs
-│       └── ICourseRepository.cs
-├── SchoolManagement.Application             # Use cases (Commands, Queries, Handlers, DTOs)
-│   ├── Commands
-│   ├── Queries
-│   ├── Handlers
-│   └── DTOs
-├── SchoolManagement.Infrastructure         # EF Core, concrete repositories
-│   ├── Persistence
-│   │   └── AppDbContext.cs
-│   └── Repositories
-│       ├── StudentRepository.cs
-│       └── CourseRepository.cs
-└── SchoolManagement.API                     # ASP.NET Core Web API (Controllers, Program.cs)
-    └── Controllers
-        └── StudentsController.cs
+![SchoolManagement](SchoolManagement.API/ScreenShot.png)
 
 ##Usage
 # In Package Manager Console (default project: Infrastructure)
-,,,csharp
+```bash
 Add-Migration InitialCreate
 Update-Database
-,,,
+```
