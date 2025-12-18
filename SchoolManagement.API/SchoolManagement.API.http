@@ -1,0 +1,88 @@
+@SchoolManagement.API_HostAddress = https://localhost:7260
+
+### 1. Confirm API is running
+GET {{SchoolManagement.API_HostAddress}}/weatherforecast
+Accept: application/json
+
+###
+
+### Create Student - Bob
+# @name createBob
+POST {{SchoolManagement.API_HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "Name": "Bob Smith",
+  "Email": "bob.smith@example.com"
+}
+
+
+
+###
+
+### 3. Create Student - Bob
+# @name createBob
+POST {{SchoolManagement.API_HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "Name": "Bob Smith",
+  "Email": "bob.smith@example.com"
+}
+
+
+
+###
+
+### 4. Get all students (should return both)
+GET {{SchoolManagement.API_HostAddress}}/api/students
+Accept: application/json
+
+###
+
+### 5. Get Alice by ID
+GET {{SchoolManagement.API_HostAddress}}/api/students/{{student1_id}}
+Accept: application/json
+
+###
+
+### 6. Get Bob by ID
+GET {{SchoolManagement.API_HostAddress}}/api/students/49351d67-96d4-4b63-b4a4-32f33e28931f
+Accept: application/json
+
+###
+
+### 7. Update Alice's email
+PUT {{SchoolManagement.API_HostAddress}}/api/students/49351d67-96d4-4b63-b4a4-32f33e28931f
+Content-Type: application/json
+
+{
+  "Id": "49351d67-96d4-4b63-b4a4-32f33e28931f",
+  "Name": "Alice Johnson",
+  "Email": "alice.new@example.com"
+}
+
+###
+
+### 8. Get Alice again to see updated email
+GET {{SchoolManagement.API_HostAddress}}/api/students/{{student1_id}}
+Accept: application/json
+
+###
+
+### 9. Get Alice's details (currently empty enrollments)
+GET {{SchoolManagement.API_HostAddress}}/api/students/{{student1_id}}/details
+Accept: application/json
+
+###
+
+### 10. Delete Bob (optional cleanup)
+DELETE {{SchoolManagement.API_HostAddress}}/api/students/{{student2_id}}
+
+###
+
+### 11. Try to get deleted Bob (should return 404 or null)
+GET {{SchoolManagement.API_HostAddress}}/api/students/{{student2_id}}
+Accept: application/json
+
+###
