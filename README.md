@@ -12,6 +12,9 @@
 - ✅ RESTful API with proper HTTP semantics
 - ✅ Sqlite For database
 
+## Packages
+- MediatR
+- Microsoft.EntityFrameworkCore
 
 ![SchoolManagement](SchoolManagement.API/ScreenShot.png)
 
@@ -21,3 +24,12 @@
 Add-Migration InitialCreate
 Update-Database
 ```
+## Next Steps
+
+ - Implement CoursesController with full CRUD
+ - Add validation with FluentValidation
+ - Global exception handling
+ - Pagination & filtering
+ - Unit & integration tests
+ - Authentication (JWT)
+ - Soft deletes
